@@ -1,0 +1,2 @@
+## Dataset
+The dataset used in this media project is the Recognition of human actions by KTH [[12]](https://gitlab.tu-ilmenau.de/muwa3421/media-project/-/wikis/References), which is a dataset of 6 actions i.e. boxing, hand clapping, hand waving, jogging, running and walking, performed by 25 different persons. All videos are shot over homogeneous backgrounds with a static camera with a 25fps frame rate within different scenarios outdoors **s1**, outdoors with scale variation **s2**, outdoors with different clothes **s3**, and indoors **s4**
