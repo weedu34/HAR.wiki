@@ -44,3 +44,27 @@ of an object, such as the shape of the object, the edges of the object, or the t
 Figures shows the count of frames for all classes when data is uncleaned and after cleaning the data. The major difference comes in the count of frames for classes jogging, running, and walking because when the video is converted into frames, all videos of these classes have empty frames as the subject comes in and out of the static frame which causes aberration in the data.
 
 The script for plotting both types of data is written here [Data-Plotting](https://github.com/weedu34/HAR/blob/main/Data_Plotting.ipynb) 
+
+## Reservoir Computing
+We have pre-processed the data which will be utilized in making a reservoir computing model. Reservoir computing has three layers input layer, recurrent layer or reservoir layer, and output layer.
+The model has parameters and hyper-parameters i.e. input weight matrix W<sup>in</sup> and reservoir weight matrix W<sup>res</sup> and feedback gain (&alpha;), input gain (&beta;), interconnectivity gain (&gamma;), and interconnectivity density (&rho;) respectively. The activation function should be sin<sup>2</sup>x. The input weight matrix W<sup>in</sup> is a randomly generated matrix having numbers between -1 and 1 and multiplied by input gain (&beta;) that controls the range of numbers in W<sup>in</sup> matrix would be populated with. Reservoir weights matrix W<sup>res</sup> is a matrix that contains interconnecting weights of neurons in the reservoir. Hyperparameters that affect W<sup>res</sup> is (&alpha;) which is multiplied by diagonal elements that determine connections of neurons with themselves but from the previous time layer,(&gamma;) has the same functionality as that of (&beta;) and (&rho;) that determines the density of matrix with which W<sup>res</sup> would be populated.
+
+Once all weights matrix are generated randomly and fixed, all images would be processed. Initially, there are no previous time steps available yet, only the scalar product of the first image is offset against input weights. The states of all neurons at each time step are calculated in this way and stored in a matrix. Once we have all states that would be stored in the matrix which is called a reservoir of higher dimensionality, we use this for training and testing. This reservoir matrix will be then uploaded on SLM. This data must be uploaded in grayscale which is why we use 8-bit coding or 256 values. 
+
+
+ Our data is divided into 70 and 30 ratios i.e. 70% of data is used for training and 30% for testing. W<sup>out</sup> is obtained using the neurons that are responding to the training data. Once we have W<sup>out</sup>, these weights are applied to the testing data. To do so, the Ridge model is used from the library sklearn.linear_model. In the end, the model score is calculated in the form of a percentage that shows how many images are assigned correctly. In addition to that model score, a heat map is also used to visualize how actions are assigned. The horizontal axis shows actual action and the vertical axis shows the predicted actions after predicted through the weighted output.
+
+### Non-linear Transformation
+ 
+The light intensity can be controlled by combining a phase retarder, two polarizers, and a spatial light modulator (SLM). When the wave retarder is placed between the crossed polarizers at a 45° angle, the power transmittance of the system can be determined using Jones matrices. The intensity of transmitted light can be controlled by altering the retardation (Γ) of the phase retarder. The mathematical formula for the transmitted light intensity is as follows [[3]](https://github.com/weedu34/HAR/wiki/References) [[4]](https://github.com/weedu34/HAR/wiki/References) :
+
+```math
+
+T = \sin^2(Γ/2)
+
+```
+whereas $`T`$ is transmission intensity, and $`Γ`$ is phase retardation.
+
+This mathematical term is taken as the activation function of the reservoir in our methodology.
+
+In the context of a reservoir system, the nonlinear transformation of data is achieved through the dynamics of the substrate, which is facilitated by the optical setup involving the SLM. The SLM acts as a phase retardant, allowing for the modulation of the phase delay of light passing through the system. This modulation of phase delay influences the polarization state and intensity of the transmitted light, enabling nonlinear transformations within the reservoir.
