@@ -54,6 +54,9 @@ Once all weights matrix are generated randomly and fixed, all images would be pr
 
  Our data is divided into 70 and 30 ratios i.e. 70% of data is used for training and 30% for testing. W<sup>out</sup> is obtained using the neurons that are responding to the training data. Once we have W<sup>out</sup>, these weights are applied to the testing data. To do so, the Ridge model is used from the library sklearn.linear_model. In the end, the model score is calculated in the form of a percentage that shows how many images are assigned correctly. In addition to that model score, a heat map is also used to visualize how actions are assigned. The horizontal axis shows actual action and the vertical axis shows the predicted actions after predicted through the weighted output.
 
+The link to the script is:
+[Reservoir Computing](https://github.com/weedu34/HAR/blob/main/manual%20script%20for%20reservoir-2.ipynb)
+
 ### Non-linear Transformation
  
 The light intensity can be controlled by combining a phase retarder, two polarizers, and a spatial light modulator (SLM). When the wave retarder is placed between the crossed polarizers at a 45° angle, the power transmittance of the system can be determined using Jones matrices. The intensity of transmitted light can be controlled by altering the retardation (Γ) of the phase retarder. The mathematical formula for the transmitted light intensity is as follows [[3]](https://github.com/weedu34/HAR/wiki/References) [[4]](https://github.com/weedu34/HAR/wiki/References) :
